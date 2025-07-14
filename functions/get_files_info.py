@@ -15,8 +15,9 @@ def get_files_info(working_directory, directory=None):
         dir_content = os.listdir(fullPath_abspath)
         result = ""
         for item in dir_content:
-            is_file = os.path.isfile(fullPath_abspath)
-            file_size = os.path.getsize(fullPath_abspath)
+            item_path = f"{fullPath_abspath}/{item}"
+            is_file = os.path.isfile(item_path)
+            file_size = os.path.getsize(item_path)
             result += f"{item}: file_size={file_size} bytes, is_dir={not is_file}\n"
         return result
     except Exception as e:
