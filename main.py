@@ -38,7 +38,9 @@ def main():
 # Generates content using the Gemini API.
 def generate_content(client, messages, verbose):
     config=types.GenerateContentConfig(
-        tools=[available_functions], system_instruction=system_prompt
+        tools=[available_functions], 
+        system_instruction=system_prompt,
+        temperature=0.1 # Lower temperature for more deterministic responses
     )
 
     for iteration in range(20):
